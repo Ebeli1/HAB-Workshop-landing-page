@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your First AI-Powered Web App in 60 Minutes | Human × AI Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a08;
+    --off-white: #f5f2eb;
+    --cream: #ede9df;
+    --amber: #e8a020;
+    --amber-light: #f5c158;
+    --amber-dim: #7a5210;
+    --rust: #c44a1e;
+    --green: #2d6a4f;
+    --green-bright: #52b788;
+    --muted: #6b6558;
+    --border: rgba(232,160,32,0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--off-white);
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+  /* NAV */
+  nav {
+    border-bottom: 1px solid var(--border);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: rgba(10,10,8,0.95);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+
+  .logo span { color: var(--off-white); }
+
+  nav .tag {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 100px 24px 80px;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 32px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--amber);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--off-white);
+    margin-bottom: 12px;
+  }
+
+  h1 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--amber);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--muted);
+    margin: 28px 0 48px;
+    max-width: 560px;
+    line-height: 1.8;
+  }
+
+  .hero-sub strong {
+    color: var(--off-white);
+    font-weight: 500;
+  }
+
+  /* CTA */
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 64px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--amber);
+    color: var(--black);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 32px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary:hover {
+    background: var(--amber-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(232,160,32,0.35);
+  }
+
+  .btn-secondary {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .btn-secondary strong { color: var(--off-white); }
+
+  /* STAT ROW */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 100px;
+  }
+
+  .stat {
+    background: var(--black);
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 36px;
+    color: var(--amber);
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* SECTION TITLES */
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(24px, 4vw, 38px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--off-white);
+    margin-bottom: 8px;
+  }
+
+  .section-title em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--amber);
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 16px;
+  }
+
+  .section-body {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 580px;
+    margin-bottom: 48px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 80px 0;
+  }
+
+  /* TRANSFORMATION */
+  .transform-grid {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr;
+    gap: 0;
+    margin-bottom: 64px;
+  }
+
+  .transform-col {
+    border: 1px solid var(--border);
+    padding: 32px;
+  }
+
+  .transform-col.before { border-right: none; }
+  .transform-col.after { border-color: rgba(82,183,136,0.3); background: rgba(82,183,136,0.03); }
+
+  .transform-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: var(--amber);
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .transform-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .transform-col.before .transform-label { color: var(--rust); }
+  .transform-col.after .transform-label { color: var(--green-bright); }
+
+  .transform-col ul {
+    list-style: none;
+  }
+
+  .transform-col.before li {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 13px;
+    color: #6b6558;
+  }
+
+  .transform-col.after li {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(82,183,136,0.1);
+    font-size: 13px;
+    color: var(--off-white);
+  }
+
+  .transform-col.after li::before {
+    content: '✓ ';
+    color: var(--green-bright);
+    font-weight: 700;
+  }
+
+  /* STAGES */
+  .stages {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 64px;
+  }
+
+  .stage {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    transition: background 0.2s;
+  }
+
+  .stage:last-child { border-bottom: 1px solid var(--border); }
+  .stage:hover { background: rgba(232,160,32,0.03); }
+
+  .stage-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    color: var(--amber-dim);
+    border-right: 1px solid var(--border);
+    padding: 24px;
+  }
+
+  .stage:hover .stage-num { color: var(--amber); }
+
+  .stage-content {
+    padding: 24px 28px;
+  }
+
+  .stage-shift {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--off-white);
+    margin-bottom: 6px;
+  }
+
+  .stage-shift span {
+    color: var(--amber);
+    font-style: italic;
+    font-family: 'Instrument Serif', serif;
+  }
+
+  .stage-desc {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+
+  /* HAB FRAMEWORK */
+  .hab-cycle {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 64px;
+    border: 1px solid var(--border);
+  }
+
+  .hab-step {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    border-bottom: 1px solid var(--border);
+    cursor: default;
+    transition: all 0.2s;
+  }
+
+  .hab-step:last-child { border-bottom: none; }
+  .hab-step:hover { background: rgba(232,160,32,0.04); }
+
+  .hab-letter {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 28px 32px;
+    border-right: 1px solid var(--border);
+  }
+
+  .hab-char {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 48px;
+    color: var(--amber);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .hab-name {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+  }
+
+  .hab-body {
+    padding: 28px 32px;
+  }
+
+  .hab-headline {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--off-white);
+    margin-bottom: 8px;
+  }
+
+  .hab-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .hab-deliverable {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+  }
+
+  /* WORKSHOP TIMELINE */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 64px;
+    position: relative;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+  }
+
+  .timeline-item:last-child { border-bottom: 1px solid var(--border); }
+
+  .timeline-time {
+    padding: 20px 16px;
+    border-right: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--amber);
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 22px;
+  }
+
+  .timeline-content {
+    padding: 20px 24px;
+  }
+
+  .timeline-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--off-white);
+    margin-bottom: 4px;
+  }
+
+  .timeline-detail {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* OUTCOMES */
+  .outcomes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 64px;
+  }
+
+  .outcome-card {
+    background: var(--black);
+    padding: 28px 24px;
+    transition: background 0.2s;
+  }
+
+  .outcome-card:hover { background: rgba(232,160,32,0.04); }
+
+  .outcome-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--amber-dim);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .outcome-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--off-white);
+    margin-bottom: 8px;
+  }
+
+  .outcome-evidence {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* TOOLKIT */
+  .toolkit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 64px;
+  }
+
+  .tool-card {
+    background: var(--black);
+    padding: 20px;
+    text-align: center;
+    transition: background 0.2s;
+  }
+
+  .tool-card:hover { background: rgba(232,160,32,0.05); }
+
+  .tool-category {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 8px;
+  }
+
+  .tool-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--off-white);
+  }
+
+  /* RULES */
+  .rules {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--border);
+    margin-bottom: 64px;
+  }
+
+  .rule {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+
+  .rule:last-child { border-bottom: none; }
+  .rule:hover { background: rgba(232,160,32,0.04); }
+
+  .rule-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--amber);
+    min-width: 32px;
+  }
+
+  .rule-text {
+    font-size: 14px;
+    color: var(--off-white);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+  }
+
+  /* SCORECARD */
+  .scorecard {
+    border: 1px solid var(--border);
+    margin-bottom: 64px;
+    overflow: hidden;
+  }
+
+  .scorecard-header {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    background: rgba(232,160,32,0.08);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .scorecard-header div {
+    padding: 14px 20px;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+
+  .scorecard-header div:not(:last-child) { border-right: 1px solid var(--border); }
+
+  .scorecard-row {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+
+  .scorecard-row:last-child { border-bottom: none; }
+  .scorecard-row:hover { background: rgba(232,160,32,0.03); }
+
+  .scorecard-row div {
+    padding: 14px 20px;
+    font-size: 13px;
+  }
+
+  .scorecard-row div:not(:last-child) { border-right: 1px solid var(--border); }
+
+  .scorecard-row .area { color: var(--off-white); }
+  .scorecard-row .before-val { color: var(--rust); font-size: 12px; }
+  .scorecard-row .after-val { color: var(--green-bright); font-size: 12px; font-weight: 500; }
+
+  /* WEEK JOURNEY */
+  .week-journey {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 64px;
+  }
+
+  .week-card {
+    background: var(--black);
+    padding: 28px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .week-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--amber);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .week-card:hover::before { transform: scaleX(1); }
+
+  .week-num {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber-dim);
+    margin-bottom: 12px;
+  }
+
+  .week-state {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--amber);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .week-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* BUILD METHOD */
+  .build-method {
+    background: rgba(232,160,32,0.05);
+    border: 1px solid var(--border);
+    padding: 48px;
+    margin-bottom: 64px;
+    text-align: center;
+    position: relative;
+  }
+
+  .build-method::before {
+    content: 'BUILD™';
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--black);
+    padding: 0 16px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--amber);
+  }
+
+  .build-letters {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+
+  .build-item {
+    text-align: center;
+    padding: 20px 24px;
+    border-right: 1px solid var(--border);
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .build-item:last-child { border-right: none; }
+
+  .build-char {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 44px;
+    color: var(--amber);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .build-word {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+  }
+
+  .build-tagline {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--off-white);
+    letter-spacing: 0.05em;
+  }
+
+  .build-tagline span {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--amber);
+  }
+
+  /* REGISTRATION */
+  .registration {
+    background: var(--off-white);
+    color: var(--black);
+    padding: 64px 48px;
+    margin-bottom: 0;
+  }
+
+  .registration .section-title { color: var(--black); }
+  .registration .section-eyebrow { color: var(--amber-dim); }
+  .registration .section-body { color: #4a4640; }
+
+  .reg-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 480px;
+  }
+
+  .reg-form input {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid rgba(0,0,0,0.15);
+    background: white;
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    color: var(--black);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .reg-form input:focus { border-color: var(--amber); }
+
+  .reg-form input::placeholder { color: #a09890; }
+
+  .reg-form .btn-primary { width: fit-content; }
+
+  .reg-note {
+    font-size: 11px;
+    color: #8a8078;
+    letter-spacing: 0.05em;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  footer .logo { font-size: 12px; }
+
+  .footer-note {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero > * {
+    animation: fadeUp 0.6s ease backwards;
+  }
+
+  .hero > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero > *:nth-child(4) { animation-delay: 0.4s; }
+  .hero > *:nth-child(5) { animation-delay: 0.5s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .transform-grid {
+      grid-template-columns: 1fr;
+    }
+    .transform-arrow { display: none; }
+    .transform-col.before { border-right: 1px solid var(--border); border-bottom: none; }
+
+    .hab-step { grid-template-columns: 1fr; }
+    .hab-letter { border-right: none; border-bottom: 1px solid var(--border); padding: 20px 24px; flex-direction: row; gap: 16px; align-items: center; }
+
+    .week-journey { grid-template-columns: repeat(2, 1fr); }
+    .stat-row { grid-template-columns: 1fr; }
+
+    .build-method { padding: 32px 20px; }
+    .registration { padding: 40px 24px; }
+
+    .scorecard-header, .scorecard-row { grid-template-columns: 1.2fr 1fr 1fr; }
+    .scorecard-header div, .scorecard-row div { padding: 12px 12px; font-size: 11px; }
+
+    .timeline-item { grid-template-columns: 70px 1fr; }
+  }
+
+  /* HIGHLIGHT QUOTE */
+  .pull-quote {
+    border-left: 3px solid var(--amber);
+    padding: 20px 28px;
+    margin: 48px 0;
+    background: rgba(232,160,32,0.04);
+  }
+
+  .pull-quote p {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--off-white);
+    line-height: 1.5;
+  }
+
+  .pull-quote cite {
+    display: block;
+    margin-top: 10px;
+    font-family: 'DM Mono', monospace;
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+
+  section { padding-top: 80px; }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Human <span>×</span> AI Builder</div>
+  <div class="tag">Workshop v1.0</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Free Workshop · 60 Minutes · No Experience Needed</div>
+  <h1>Build Your First<br><em>AI-Powered</em><br>Web App.</h1>
+  <p class="hero-sub">
+    In one hour, you will go from <strong>zero to deployed</strong>—writing real code, launching a working app, and experiencing the moment you realise: <strong>you can do this.</strong>
+  </p>
+  <div class="cta-row">
+    <a href="#register" class="btn-primary">Reserve Your Seat →</a>
+    <span class="btn-secondary">Free. Limited seats. <strong>Real results.</strong></span>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat">
+      <span class="stat-num">60</span>
+      <span class="stat-label">Minutes</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">0</span>
+      <span class="stat-label">Prior experience needed</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">1</span>
+      <span class="stat-label">Live deployed app by end</span>
+    </div>
+  </div>
+</div>
+
+<!-- TRANSFORMATION -->
+<div class="container">
+  <section>
+    <div class="section-eyebrow">The Transformation</div>
+    <h2 class="section-title">Where you start.<br><em>Where you end up.</em></h2>
+    <p class="section-body">Most people never start because they assume they are not technical enough. This workshop is designed to prove them wrong — in 60 minutes.</p>
+
+    <div class="transform-grid">
+      <div class="transform-col before">
+        <div class="transform-label">Before Workshop</div>
+        <ul>
+          <li>"I am not technical."</li>
+          <li>"Coding is too difficult."</li>
+          <li>"I don't know where to start."</li>
+          <li>"AI will replace my job."</li>
+          <li>No portfolio. No GitHub. No projects.</li>
+          <li>Watching tutorials, finishing nothing.</li>
+        </ul>
+      </div>
+      <div class="transform-arrow">→</div>
+      <div class="transform-col after">
+        <div class="transform-label">After Workshop</div>
+        <ul>
+          <li>Built a working web app</li>
+          <li>Used AI as a collaborator</li>
+          <li>Deployed a live project online</li>
+          <li>Understand the BUILD™ method</li>
+          <li>First GitHub commit published</li>
+          <li>"I can actually build things."</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- WORKSHOP AGENDA -->
+  <section>
+    <div class="section-eyebrow">Workshop Agenda</div>
+    <h2 class="section-title">Every minute<br><em>counts.</em></h2>
+    <p class="section-body">The 60-minute session is structured around one goal: getting every participant to a live, deployed product before the session ends.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-time">0–5 min</div>
+        <div class="timeline-content">
+          <div class="timeline-title">Welcome & The Big Idea</div>
+          <div class="timeline-detail">Why AI changes everything for beginners. The Human × AI Builder promise. Setup check — tools, accounts, and browser ready.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">5–15 min</div>
+        <div class="timeline-content">
+          <div class="timeline-title">H — Human Insight: Define the Problem</div>
+          <div class="timeline-detail">Before touching any AI tool, we define: Who has this problem? What do they need? Students write their first Problem Statement. Real builders start here.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">15–30 min</div>
+        <div class="timeline-content">
+          <div class="timeline-title">A — AI Partnership: Generate the Blueprint</div>
+          <div class="timeline-detail">Students learn structured prompting — not random questions, but systematic instructions. We generate HTML, CSS, and JavaScript using ChatGPT or Claude. Live demo included.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">30–45 min</div>
+        <div class="timeline-content">
+          <div class="timeline-title">B — Build Iteratively: Modify & Improve</div>
+          <div class="timeline-detail">Students open VS Code (or browser editor). They paste, run, break, and fix. We iterate: Feature → Test → Improve. First bugs. First fixes. First wins.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">45–55 min</div>
+        <div class="timeline-content">
+          <div class="timeline-title">L — Launch Publicly: Deploy Live</div>
+          <div class="timeline-detail">Push to GitHub. Deploy to Vercel or Netlify. Students share a live URL in the group chat. This is the moment. The "I shipped something" moment.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">55–60 min</div>
+        <div class="timeline-content">
+          <div class="timeline-title">D — Document Progress: What's Next</div>
+          <div class="timeline-detail">Reflect on what worked. Preview the 4-week program. Introduction to the BUILD™ method. Q&A and cohort registration open.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- BUILD METHOD -->
+  <section>
+    <div class="section-eyebrow">The Signature Method</div>
+    <h2 class="section-title">The BUILD™<br><em>Framework.</em></h2>
+    <p class="section-body">Every project in the Human × AI Builder program follows this five-step process. Students use it in the workshop, the cohort, and for the rest of their careers.</p>
+
+    <div class="build-method">
+      <div class="build-letters">
+        <div class="build-item">
+          <div class="build-char">B</div>
+          <div class="build-word">Business Problem</div>
+        </div>
+        <div class="build-item">
+          <div class="build-char">U</div>
+          <div class="build-word">Understand Users</div>
+        </div>
+        <div class="build-item">
+          <div class="build-char">I</div>
+          <div class="build-word">Instruct AI</div>
+        </div>
+        <div class="build-item">
+          <div class="build-char">L</div>
+          <div class="build-word">Launch Solution</div>
+        </div>
+        <div class="build-item">
+          <div class="build-char">D</div>
+          <div class="build-word">Document Progress</div>
+        </div>
+      </div>
+      <div class="build-tagline">Think. <span>Collaborate.</span> Build. Launch.</div>
+    </div>
+  </section>
+
+  <!-- HAB CYCLE -->
+  <section>
+    <div class="section-eyebrow">The HAB Cycle</div>
+    <h2 class="section-title">Human × AI<br><em>step by step.</em></h2>
+    <p class="section-body">The five-step HAB Cycle is how the BUILD™ method comes to life. Every step has a clear deliverable — students always know what they are building toward.</p>
+
+    <div class="hab-cycle">
+      <div class="hab-step">
+        <div class="hab-letter">
+          <div class="hab-char">H</div>
+          <div class="hab-name">Human Insight</div>
+        </div>
+        <div class="hab-body">
+          <div class="hab-headline">Human Leads First</div>
+          <div class="hab-desc">Before opening any AI tool, the builder must understand the problem, the user, and the desired outcome. Questions: Who is experiencing this? What are they trying to achieve? Why does it matter?</div>
+          <div class="hab-deliverable">↳ Deliverable: Problem Statement</div>
+        </div>
+      </div>
+      <div class="hab-step">
+        <div class="hab-letter">
+          <div class="hab-char">A</div>
+          <div class="hab-name">AI Partnership</div>
+        </div>
+        <div class="hab-body">
+          <div class="hab-headline">Human Directs, AI Assists</div>
+          <div class="hab-desc">AI becomes a collaborator — writing requirements, generating ideas, creating user stories, producing wireframes, and planning project structure. Students learn what to delegate and what to decide themselves.</div>
+          <div class="hab-deliverable">↳ Deliverable: Project Blueprint</div>
+        </div>
+      </div>
+      <div class="hab-step">
+        <div class="hab-letter">
+          <div class="hab-char">B</div>
+          <div class="hab-name">Build Iteratively</div>
+        </div>
+        <div class="hab-body">
+          <div class="hab-headline">Small Pieces. Real Progress.</div>
+          <div class="hab-desc">Instead of generating an entire application at once, students build feature by feature: Navigation → Login → Dashboard → Database → Reports. Each piece is tested before moving on.</div>
+          <div class="hab-deliverable">↳ Deliverable: Working Prototype</div>
+        </div>
+      </div>
+      <div class="hab-step">
+        <div class="hab-letter">
+          <div class="hab-char">L</div>
+          <div class="hab-name">Launch Publicly</div>
+        </div>
+        <div class="hab-body">
+          <div class="hab-headline">Ship It. For Real.</div>
+          <div class="hab-desc">Many beginners never launch. This framework requires deployment. Students learn GitHub, version control, hosting, and deployment to Vercel or Netlify. The project goes live — accessible online.</div>
+          <div class="hab-deliverable">↳ Deliverable: Live Application</div>
+        </div>
+      </div>
+      <div class="hab-step">
+        <div class="hab-letter">
+          <div class="hab-char">P</div>
+          <div class="hab-name">Proof & Progress</div>
+        </div>
+        <div class="hab-body">
+          <div class="hab-headline">Most Courses Skip This.</div>
+          <div class="hab-desc">Students document what worked, what failed, lessons learned, and future improvements. This becomes a portfolio entry: project overview, screenshots, challenges, solutions, and a demo link.</div>
+          <div class="hab-deliverable">↳ Deliverable: Builder Portfolio Entry</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- IDENTITY STAGES -->
+  <section>
+    <div class="section-eyebrow">5 Identity Shifts</div>
+    <h2 class="section-title">Not a learner.<br><em>A builder.</em></h2>
+    <p class="section-body">The 4-week cohort is structured around five identity transformations. The workshop kicks off Stage 1 in a single session.</p>
+
+    <div class="stages">
+      <div class="stage">
+        <div class="stage-num">1</div>
+        <div class="stage-content">
+          <div class="stage-shift">Observer <span>→ Builder</span></div>
+          <div class="stage-desc">Stops consuming tutorials. Starts creating projects. ← This happens in the workshop.</div>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="stage-num">2</div>
+        <div class="stage-content">
+          <div class="stage-shift">AI User <span>→ AI Collaborator</span></div>
+          <div class="stage-desc">Moves from random prompts to systematic, structured AI workflows.</div>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="stage-num">3</div>
+        <div class="stage-content">
+          <div class="stage-shift">Beginner <span>→ Problem Solver</span></div>
+          <div class="stage-desc">Stops looking for answers. Starts breaking problems into smaller, solvable pieces.</div>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="stage-num">4</div>
+        <div class="stage-content">
+          <div class="stage-shift">Learner <span>→ Creator</span></div>
+          <div class="stage-desc">Moves beyond studying examples. Starts building original, functional products.</div>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="stage-num">5</div>
+        <div class="stage-content">
+          <div class="stage-shift">Student <span>→ Professional</span></div>
+          <div class="stage-desc">Graduates with public proof of skill: live portfolio, GitHub, deployed app, demo day.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- OUTCOMES -->
+  <section>
+    <div class="section-eyebrow">Graduation Outcomes</div>
+    <h2 class="section-title">Leave with<br><em>real proof.</em></h2>
+    <p class="section-body">After the 4-week cohort, every student graduates with five measurable outcomes — not just a certificate, but tangible public evidence of skill.</p>
+
+    <div class="outcomes-grid">
+      <div class="outcome-card">
+        <div class="outcome-num">Outcome 01</div>
+        <div class="outcome-title">GitHub Profile</div>
+        <div class="outcome-evidence">Evidence: Repositories published and active.</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">Outcome 02</div>
+        <div class="outcome-title">Portfolio Website</div>
+        <div class="outcome-evidence">Evidence: Live URL, accessible online.</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">Outcome 03</div>
+        <div class="outcome-title">Business Application</div>
+        <div class="outcome-evidence">Evidence: Functional, deployed project solving a real problem.</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">Outcome 04</div>
+        <div class="outcome-title">AI Workflow System</div>
+        <div class="outcome-evidence">Evidence: Can explain and demonstrate planning, prompting, debugging, refinement.</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">Outcome 05</div>
+        <div class="outcome-title">Public Demo Day</div>
+        <div class="outcome-evidence">Evidence: Live presentation of capstone project to real audience.</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- TRANSFORMATION SCORECARD -->
+  <section>
+    <div class="section-eyebrow">Transformation Scorecard</div>
+    <h2 class="section-title">Day 1 vs<br><em>Day 28.</em></h2>
+    <p class="section-body">Assessed at entry and graduation. Every dimension moves.</p>
+
+    <div class="scorecard">
+      <div class="scorecard-header">
+        <div>Area</div>
+        <div>Day 1</div>
+        <div>Day 28</div>
+      </div>
+      <div class="scorecard-row">
+        <div class="area">Technical Confidence</div>
+        <div class="before-val">Low</div>
+        <div class="after-val">High</div>
+      </div>
+      <div class="scorecard-row">
+        <div class="area">AI Usage</div>
+        <div class="before-val">Random</div>
+        <div class="after-val">Structured</div>
+      </div>
+      <div class="scorecard-row">
+        <div class="area">Project Building</div>
+        <div class="before-val">None</div>
+        <div class="after-val">Completed App</div>
+      </div>
+      <div class="scorecard-row">
+        <div class="area">Portfolio</div>
+        <div class="before-val">None</div>
+        <div class="after-val">Live Portfolio</div>
+      </div>
+      <div class="scorecard-row">
+        <div class="area">GitHub</div>
+        <div class="before-val">Empty</div>
+        <div class="after-val">Active</div>
+      </div>
+      <div class="scorecard-row">
+        <div class="area">Problem Solving</div>
+        <div class="before-val">Weak</div>
+        <div class="after-val">Practical</div>
+      </div>
+      <div class="scorecard-row">
+        <div class="area">Career Readiness</div>
+        <div class="before-val">Low</div>
+        <div class="after-val">Improved</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- BUILDER LEVELS -->
+  <section>
+    <div class="section-eyebrow">The 4 Builder Levels</div>
+    <h2 class="section-title">Your progression<br><em>path.</em></h2>
+    <p class="section-body">Students don't just learn — they progress through four distinct identities, each with greater independence and capability.</p>
+
+    <div class="week-journey">
+      <div class="week-card">
+        <div class="week-num">Level 1</div>
+        <div class="week-state">Explorer</div>
+        <div class="week-desc">Can use AI tools. Still dependent on guidance. Beginning to understand what's possible.</div>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Level 2</div>
+        <div class="week-state">Builder</div>
+        <div class="week-desc">Can create small applications. Beginning to understand workflows and when to use which tools.</div>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Level 3</div>
+        <div class="week-state">Creator</div>
+        <div class="week-desc">Can build complete projects. Can troubleshoot independently. No longer needs hand-holding.</div>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Level 4</div>
+        <div class="week-state">Innovator</div>
+        <div class="week-desc">Can identify opportunities, launch solutions, and help others build. Fully independent.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEEK JOURNEY -->
+  <section>
+    <div class="section-eyebrow">4-Week Cohort Journey</div>
+    <h2 class="section-title">Week by week.<br><em>Step by step.</em></h2>
+    <p class="section-body">After the free workshop, the 4-week cohort follows a clear weekly progression — from idea to live product.</p>
+
+    <div class="week-journey">
+      <div class="week-card">
+        <div class="week-num">Week 1</div>
+        <div class="week-state">"I have an idea."</div>
+        <div class="week-desc">First AI-generated webpage. First win. Confidence shift from "I can't" to "I just did."</div>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Week 2</div>
+        <div class="week-state">"I have a plan."</div>
+        <div class="week-desc">Portfolio site. First JavaScript app. First real struggle points and how to solve them.</div>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Week 3</div>
+        <div class="week-state">"I have a prototype."</div>
+        <div class="week-desc">Full working app. Database integrated. Real feature decisions made by the student.</div>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Week 4</div>
+        <div class="week-state">"I have a live product."</div>
+        <div class="week-desc">Deployment. Demo Day. GitHub profile. Portfolio. Certificate. A new identity.</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- TOOLKIT -->
+  <section>
+    <div class="section-eyebrow">Standard Toolkit</div>
+    <h2 class="section-title">One toolkit.<br><em>No overwhelm.</em></h2>
+    <p class="section-body">Every student in the program uses the same tools. This prevents tool overload and keeps focus on building — not configuring.</p>
+
+    <div class="toolkit-grid">
+      <div class="tool-card">
+        <div class="tool-category">AI Tools</div>
+        <div class="tool-name">ChatGPT</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-category">AI Tools</div>
+        <div class="tool-name">Claude</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-category">AI Tools</div>
+        <div class="tool-name">Gemini</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-category">Development</div>
+        <div class="tool-name">VS Code</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-category">Development</div>
+        <div class="tool-name">GitHub</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-category">Deployment</div>
+        <div class="tool-name">Vercel</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-category">Deployment</div>
+        <div class="tool-name">Netlify</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-category">Backend</div>
+        <div class="tool-name">Supabase</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-category">Backend</div>
+        <div class="tool-name">Firebase</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- GOLDEN RULES -->
+  <section>
+    <div class="section-eyebrow">The Academy's Golden Rules</div>
+    <h2 class="section-title">Five rules.<br><em>Non-negotiable.</em></h2>
+
+    <div class="rules">
+      <div class="rule">
+        <div class="rule-num">01</div>
+        <div class="rule-text">Never copy AI output without understanding it.</div>
+      </div>
+      <div class="rule">
+        <div class="rule-num">02</div>
+        <div class="rule-text">Build before consuming more tutorials.</div>
+      </div>
+      <div class="rule">
+        <div class="rule-num">03</div>
+        <div class="rule-text">Ship imperfect projects.</div>
+      </div>
+      <div class="rule">
+        <div class="rule-num">04</div>
+        <div class="rule-text">Solve real problems.</div>
+      </div>
+      <div class="rule">
+        <div class="rule-num">05</div>
+        <div class="rule-text">Document everything.</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- PULL QUOTE -->
+  <div class="pull-quote">
+    <p>"In 4 weeks, participants go from feeling overwhelmed by coding and AI to confidently building and deploying real software applications using a proven Human × AI collaboration framework."</p>
+    <cite>— Human × AI Builder Program Mission</cite>
+  </div>
+
+</div>
+
+<!-- REGISTRATION -->
+<div id="register">
+  <div class="container">
+    <div class="registration">
+      <div class="section-eyebrow">Reserve Your Seat</div>
+      <h2 class="section-title">Join the free<br>workshop.</h2>
+      <p class="section-body">Build your first AI-powered web app in 60 minutes. No experience needed. No cost. Real results or you didn't waste anything.</p>
+
+      <!-- STEP 1: FORM -->
+      <div id="reg-step-form">
+        <div class="reg-form">
+          <input type="text"  id="reg-name"    placeholder="Full Name"       autocomplete="name" />
+          <input type="email" id="reg-email"   placeholder="Email Address"   autocomplete="email" />
+          <input type="tel"   id="reg-phone"   placeholder="WhatsApp Number (e.g. +2348012345678)" autocomplete="tel" />
+          <div id="reg-error" style="display:none;color:#c44a1e;font-size:12px;letter-spacing:0.03em;margin-top:-4px;"></div>
+          <button class="btn-primary" id="reg-submit-btn" onclick="handleRegistration()">
+            <span id="reg-btn-text">Secure My Spot →</span>
+          </button>
+          <p class="reg-note">You will receive setup instructions 24 hours before the workshop. Bring a laptop if possible.</p>
+        </div>
+      </div>
+
+      <!-- STEP 2: SUCCESS STATE -->
+      <div id="reg-step-success" style="display:none;">
+        <div style="max-width:480px;">
+          <div style="font-size:32px;margin-bottom:16px;">✅</div>
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:var(--black);margin-bottom:12px;line-height:1.2;">
+            You're in, <span id="success-name"></span>!
+          </div>
+          <p style="font-size:14px;color:#4a4640;line-height:1.8;margin-bottom:24px;">
+            Your spot is reserved. You'll get the setup checklist and session link 24 hours before we start.<br><br>
+            <strong>One last step:</strong> tap the button below to send a quick confirmation on WhatsApp so we have your number saved.
+          </p>
+          <a id="wa-confirm-link" href="#" target="_blank" class="btn-primary" style="display:inline-flex;text-decoration:none;background:#128c7e;margin-bottom:16px;">
+            💬 Confirm on WhatsApp →
+          </a>
+          <p style="font-size:11px;color:#8a8078;letter-spacing:0.04em;">This opens WhatsApp with a pre-filled message. Just hit send.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Human <span>×</span> AI Builder</div>
+  <div class="footer-note">Workshop Execution Kit v1.0 · BUILD™ Method · HAB Framework™</div>
+</footer>
+
+<script>
+  // ─────────────────────────────────────────────────
+  // ⚙️  REPLACE THESE TWO VALUES BEFORE GOING LIVE
+  // ─────────────────────────────────────────────────
+  const YOUR_WHATSAPP_NUMBER = '2348012345678';   // ← your number with country code, no + or spaces
+  const YOUR_FORMSPREE_ID    = 'YOUR_FORM_ID';    // ← get free ID at formspree.io (replace after signup)
+  // ─────────────────────────────────────────────────
+
+  async function handleRegistration() {
+    const name  = document.getElementById('reg-name').value.trim();
+    const email = document.getElementById('reg-email').value.trim();
+    const phone = document.getElementById('reg-phone').value.trim();
+    const errEl = document.getElementById('reg-error');
+    const btn   = document.getElementById('reg-submit-btn');
+    const btnTxt = document.getElementById('reg-btn-text');
+
+    // Validation
+    errEl.style.display = 'none';
+    if (!name)  { showError('Please enter your full name.'); return; }
+    if (!email || !email.includes('@')) { showError('Please enter a valid email address.'); return; }
+    if (!phone) { showError('Please enter your WhatsApp number.'); return; }
+
+    // Loading state
+    btn.disabled = true;
+    btnTxt.textContent = 'Sending...';
+
+    // 1️⃣  Send email via Formspree
+    try {
+      await fetch(`https://formspree.io/f/xkoaglrr`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          whatsapp: phone,
+          _subject: `🎉 New Workshop Registration — ${name}`,
+          message: `New registration for the Human × AI Builder Workshop.\n\nName: ${name}\nEmail: ${email}\nWhatsApp: ${phone}\nTime: ${new Date().toLocaleString()}`
+        })
+      });
+    } catch(e) {
+      // Formspree failure is non-blocking — WhatsApp still works
+      console.warn('Formspree error:', e);
+    }
+
+    // 2️⃣  Build WhatsApp notification URL (sends to YOUR number)
+    const adminMsg = encodeURIComponent(
+      `🎉 *New Workshop Registration*\n\n` +
+      `*Name:* ${name}\n` +
+      `*Email:* ${email}\n` +
+      `*WhatsApp:* ${phone}\n` +
+      `*Time:* ${new Date().toLocaleString()}`
+    );
+
+    // 3️⃣  Build student confirmation URL (student messages YOU)
+    const studentMsg = encodeURIComponent(
+      `Hi! I just registered for the Human × AI Builder free workshop.\n\n` +
+      `*Name:* ${name}\n` +
+      `*Email:* ${email}\n\n` +
+      `Looking forward to building! 🛠`
+    );
+
+    // Trigger admin WhatsApp notification in background
+    const adminWaUrl = `https://wa.me/${2348132839266}?text=${adminMsg}`;
+    window.open(adminWaUrl, '_blank');
+
+    // Set student confirmation link
+    const studentWaUrl = `https://wa.me/${2348132839266}?text=${studentMsg}`;
+    document.getElementById('wa-confirm-link').href = studentWaUrl;
+
+    // 4️⃣  Show success state
+    document.getElementById('success-name').textContent = name.split(' ')[0];
+    document.getElementById('reg-step-form').style.display    = 'none';
+    document.getElementById('reg-step-success').style.display = 'block';
+  }
+
+  function showError(msg) {
+    const errEl = document.getElementById('reg-error');
+    errEl.textContent = msg;
+    errEl.style.display = 'block';
+    document.getElementById('reg-submit-btn').disabled = false;
+    document.getElementById('reg-btn-text').textContent = 'Secure My Spot →';
+  }
+</script>
+
+</body>
+</html>
